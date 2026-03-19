@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Portfolio</h2>
+
+<form method="POST" class="mb-4">
+    <input type="hidden" name="action" value="add">
+    <div class="row">
+        <div class="col"><input name="symbol" class="form-control" placeholder="Symbol" required></div>
+        <div class="col"><input name="qty" type="number" class="form-control" placeholder="Quantity" required></div>
+        <div class="col"><input name="buy_price" type="number" step="0.01" class="form-control" placeholder="Buy Price" required></div>
+        <div class="col-auto"><button class="btn btn-success">Add Stock</button></div>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead><tr><th>Symbol</th><th>Qty</th><th>Buy Price</th><th>Current</th><th>Value</th><th>P&L</th><th></th></tr></thead>
+    <tbody>
+        {% for i, item in enumerate(portfolio) %}
+        <tr>
+            <td><a href="/stock/{{ item.symbol }}">{{ item.symbol }}</a></td>
+            <td>{{ item.qty }}</td>
+            <td>{{ item.buy_price }}</td>
+            <td>{{ item.current_price }}</td>
+            <td>{{ item.value }}</td>
+            <td class="{{ 'text-success' if item.pnl > 0 else 'text-danger' }}">{{ item.pnl }} ({{ (item.pnl / (item.qty*item.buy_price)*100)|round(2) if item.buy_price else 0 }}%)</td>
+            <td>
+                <form method="POST" style="display:inline;">
+                    <input type="hidden" name="action" value="remove">
+                    <input type="hidden" name="index" value="{{ i }}">
+                    <button class="btn btn-sm btn-danger">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4>Total Portfolio Value: LKR {{ total_value }}<br>
+P&L: <span class="{{ 'text-success' if total_pnl > 0 else 'text-danger' }}">{{ total_pnl }} ({{ total_pnl_pct }}%)</span></h4>
+{% endblock %}

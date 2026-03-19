@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4 text-center">Colombo Stock Exchange Live</h1>
+
+{% if status %}
+<div class="alert alert-{{ 'success' if status.is_open else 'danger' }} text-center">
+    <strong>Market Status:</strong> {{ status.status }}
+</div>
+{% endif %}
+
+<div class="row text-center mb-5">
+    <div class="col-md-4"><h4>ASPI</h4><h3>{{ aspi.value if aspi else 'N/A' }}</h3></div>
+    <div class="col-md-4"><h4>S&P SL20</h4><h3>{{ snp.value if snp else 'N/A' }}</h3></div>
+</div>
+
+<h4>Top Gainers</h4>
+<table class="table table-hover">
+    <thead class="table-success"><tr><th>Symbol</th><th>Change %</th><th>Price</th></tr></thead>
+    <tbody>
+        {% for g in gainers %}
+        <tr><td><a href="/stock/{{ g.symbol }}">{{ g.symbol }}</a></td>
+            <td class="text-success">+{{ g.change_percentage }}%</td>
+            <td>LKR {{ g.last_traded_price }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4 class="mt-4">Top Losers</h4>
+<table class="table table-hover">
+    <thead class="table-danger"><tr><th>Symbol</th><th>Change %</th><th>Price</th></tr></thead>
+    <tbody>
+        {% for l in losers %}
+        <tr><td><a href="/stock/{{ l.symbol }}">{{ l.symbol }}</a></td>
+            <td class="text-danger">{{ l.change_percentage }}%</td>
+            <td>LKR {{ l.last_traded_price }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<form method="POST" action="/search" class="mt-5">
+    <div class="input-group input-group-lg">
+        <input type="text" name="symbol" class="form-control" placeholder="Enter symbol (e.g. LOLC.N0000)" required>
+        <button class="btn btn-primary">Show Details</button>
+    </div>
+</form>
+{% endblock %}

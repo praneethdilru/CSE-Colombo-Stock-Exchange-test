@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ company.name }} ({{ company.symbol }})</h2>
+<h3 class="text-primary">LKR {{ company.last_traded_price }}</h3>
+<p>Change: <span class="{{ 'text-success' if company.change > 0 else 'text-danger' }}">{{ company.change }} ({{ company.change_percentage }}%)</span></p>
+
+{% if company.logo %}
+<img src="{{ company.logo }}" class="img-fluid" style="max-height:150px;" alt="logo">
+{% endif %}
+
+<h4 class="mt-4">Recent Trades</h4>
+<table class="table">
+    <thead><tr><th>Time</th><th>Price</th><th>Volume</th></tr></thead>
+    <tbody>
+        {% for t in trades %}
+        <tr><td>{{ t.time }}</td><td>{{ t.price }}</td><td>{{ t.volume }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="/" class="btn btn-secondary">Back to Home</a>
+{% endblock %}

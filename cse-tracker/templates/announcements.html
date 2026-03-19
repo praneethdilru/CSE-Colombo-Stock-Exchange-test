@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Latest Announcements</h2>
+{% for title, items in announcements.items() %}
+    <h4 class="mt-4">{{ title }}</h4>
+    <ul class="list-group">
+        {% for a in items[:5] %}
+        <li class="list-group-item">{{ a.title or a.description }} <small class="text-muted">- {{ a.date }}</small></li>
+        {% endfor %}
+    </ul>
+{% endfor %}
+{% endblock %}
